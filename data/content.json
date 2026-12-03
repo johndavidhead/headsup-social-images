@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-13T20:49:16Z",
+  "updated": "2026-12-03T19:13:30Z",
   "owner": {
     "name": "John Head",
     "profile_url": "https://www.linkedin.com/in/johndhead/"
@@ -944,6 +944,45 @@
       "tags": [],
       "first_seen": "2026-10-13T19:48:46Z",
       "last_scraped": "2026-10-13T19:48:46Z"
+    },
+    {
+      "id": "li-article-april-madness-final-four-long-game-what-university-illinois-head-rtiic",
+      "type": "article",
+      "platform": "linkedin",
+      "title": "April Madness - The Final Four and the Long Game: What the University of Illinois Fighting Illini Taught Us About Winning",
+      "url": "https://www.linkedin.com/pulse/april-madness-final-four-long-game-what-university-illinois-head-rtiic/",
+      "published_date": "2026-04-07",
+      "excerpt": "A reflection for Illini alumni and business leaders who bleed orange and blue. There's a particular kind of quiet that settles over a locker room after a season ends on someone else's terms.",
+      "images": [],
+      "tags": [],
+      "first_seen": "2026-12-03T19:13:30Z",
+      "last_scraped": "2026-12-03T19:13:30Z"
+    },
+    {
+      "id": "li-article-dreaded-quota-why-good-salespeople-embrace-pressure-john-head",
+      "type": "article",
+      "platform": "linkedin",
+      "title": "The Dreaded Quota - Why Good Salespeople Embrace the Pressure and Ignore the Dread",
+      "url": "https://www.linkedin.com/pulse/dreaded-quota-why-good-salespeople-embrace-pressure-john-head/",
+      "published_date": "2020-07-01",
+      "excerpt": "0. Zero. Nada. Like many of you, I woke up today to that number. Quota to Date at nothing.",
+      "images": [],
+      "tags": [],
+      "first_seen": "2026-12-03T19:13:30Z",
+      "last_scraped": "2026-12-03T19:13:30Z"
+    },
+    {
+      "id": "li-article-legacy-applications-road-ahead-john-head",
+      "type": "article",
+      "platform": "linkedin",
+      "title": "The “Legacy” of Legacy Applications and the Road Ahead",
+      "url": "https://www.linkedin.com/pulse/legacy-applications-road-ahead-john-head/",
+      "published_date": "2016-07-06",
+      "excerpt": "Note: an edited version of this entry can be found on the Quickbase blog as a call to action to their \"Early Stage Digital Transformation: Leaving Your Legacy Systems Behind\" webinar.",
+      "images": [],
+      "tags": [],
+      "first_seen": "2026-12-03T19:13:30Z",
+      "last_scraped": "2026-12-03T19:13:30Z"
     }
   ]
 }

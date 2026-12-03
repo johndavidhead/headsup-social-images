@@ -15,6 +15,12 @@ usage:
       Print one line per record, newest first.
   python3 tools/content_db.py find <linkedin url>
       Print the record for a LinkedIn article or post URL as JSON (exit 1 if it is not stored).
+  python3 tools/content_db.py add-li-article <url> <title> <YYYY-MM-DD> <excerpt> [cover_image]
+      Upsert one standalone LinkedIn article (type "article": a linkedin.com/pulse/ article that was
+      NOT published in the Head's Up newsletter). johndavidhead.com/thoughts lists these.
+  python3 tools/content_db.py feature <linkedin url> [on|off]
+      Mark a stored record to show (or stop showing) on johndavidhead.com/thoughts. Use for posts
+      John asks to feature; articles and newsletter special editions show there automatically.
   python3 tools/content_db.py add-article <url> <title> <YYYY-MM-DD> <text_file> [cover_image]
       Upsert one newsletter special edition from its published URL and full text (used when the
       article came from John rather than a Mac Chrome import). A later import-newsletter of the
@@ -34,7 +40,7 @@ NEWSLETTER = {
     "name": "Head's Up - Enterprise AI",
     "url": "https://www.linkedin.com/newsletters/head-s-up-enterprise-ai-7463333308307869696/",
 }
-TYPES = {"newsletter_edition", "post"}
+TYPES = {"newsletter_edition", "post", "article"}
 WEB_W = 1100  # width of the web-size image the link page uses
 
 
@@ -285,6 +291,38 @@ def add_article(url, title, pub, text_file, cover=None):
     save(db)
 
 
+def add_li_article(url, title, pub, excerpt, cover=None):
+    slug = slug_of(url)
+    if not slug:
+        sys.exit("not a linkedin.com/pulse/ article URL: " + url)
+    datetime.date.fromisoformat(pub)
+    db = load()
+    iid = f"li-article-{slug}"
+    images = [image_record(cover, f"media/linkedin/{iid}", "cover")] if cover and os.path.exists(cover) else []
+    stamp = now_iso()
+    old = next((i for i in db["items"] if i["id"] == iid), {})
+    item = {
+        "id": iid, "type": "article", "platform": "linkedin", "title": title,
+        "url": f"https://www.linkedin.com/pulse/{slug}/", "published_date": pub,
+        "excerpt": excerpt[:240], "images": images or old.get("images", []), "tags": old.get("tags", []),
+        "first_seen": old.get("first_seen", stamp), "last_scraped": stamp,
+    }
+    print(upsert(db, item), pub, title)
+    save(db)
+
+
+def feature(url, state="on"):
+    db = load()
+    rec = find(url)
+    if not rec:
+        sys.exit("not stored yet; add it first: " + url)
+    for i in db["items"]:
+        if i["id"] == rec["id"]:
+            i["on_thoughts"] = state != "off"
+            print(i["id"], "on_thoughts =", i["on_thoughts"])
+    save(db)
+
+
 def validate():
     db = load()
     errs, ids = [], set()
@@ -327,6 +365,10 @@ if __name__ == "__main__":
         if not rec:
             sys.exit(1)
         print(json.dumps(rec, ensure_ascii=False, indent=2))
+    elif cmd == "add-li-article":
+        add_li_article(*sys.argv[2:7])
+    elif cmd == "feature":
+        feature(*sys.argv[2:4])
     elif cmd == "add-article":
         add_article(*sys.argv[2:7])
     else:

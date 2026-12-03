@@ -38,7 +38,7 @@ Images live in the repo because LinkedIn's CDN image URLs are signed and expire.
 | Field | Contents |
 |---|---|
 | `id` | Stable unique key. Newsletter editions: `li-article-<LinkedIn pulse slug>`. Posts: `li-post-<activity id>` |
-| `type` | `newsletter_edition` or `post` |
+| `type` | `newsletter_edition`, `post`, or `article` (a standalone LinkedIn article that was not published in the newsletter) |
 | `platform` | `linkedin` |
 | `title` | Edition headline, or for a post its first line |
 | `url` | Public LinkedIn URL |
@@ -49,6 +49,19 @@ Images live in the repo because LinkedIn's CDN image URLs are signed and expire.
 | `images` | List of image records (below); empty list if none |
 | `tags` | Free list for topic labels (`ai`, `quantum`, ...) |
 | `first_seen`, `last_scraped` | UTC timestamps |
+
+## Where johndavidhead.com uses this
+
+| Page | Shows |
+|---|---|
+| `/newsletter` | `newsletter_edition` records with `edition_kind` `issue` |
+| `/thoughts` | `newsletter_edition` records with `edition_kind` `article`, every `article` record, and any record with `on_thoughts: true` |
+
+The site re-reads this file at most once an hour. A weekly scheduled task adds new issues and articles; posts are added to Thoughts only when John asks (`tools/content_db.py feature <url>`).
+
+| Field | Contents |
+|---|---|
+| `on_thoughts` | Optional. `true` puts a post (or any record) on johndavidhead.com/thoughts |
 
 ## Newsletter edition fields
 
