@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-03T19:13:30Z",
+  "updated": "2026-12-03T19:27:09Z",
   "owner": {
     "name": "John Head",
     "profile_url": "https://www.linkedin.com/in/johndhead/"
@@ -876,6 +876,27 @@
       "tags": [],
       "first_seen": "2026-10-13T19:48:46Z",
       "last_scraped": "2026-10-13T19:48:46Z"
+    },
+    {
+      "id": "podcast-before-he-opens-his-laptop-ai-has-already-run-his-day",
+      "type": "podcast",
+      "platform": "podcast",
+      "title": "Before He Opens His Laptop, AI Has Already Run His Day",
+      "url": "https://elvex.ai/podcast/before-he-opens-his-laptop-ai-has-already-run-his-day",
+      "published_date": "2026-06-08",
+      "show": "Building for Others (elvex)",
+      "hosts": [
+        "Sachin Kamdar",
+        "Doyle Irvin"
+      ],
+      "excerpt": "I loved chatting with Sachin Kamdar & Doyle Irvin of Elvex, Inc. on their podcast to talk about all things AI. Two headlines: Before He Opens His Laptop, AI Has Already Run His Day. 2024 Was Design. 2025 Was Pilots. 2026 Is Proof.",
+      "youtube_url": "https://youtu.be/5DJDDjsFchs",
+      "linkedin_post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7470505059244732416/",
+      "duration_min": 39,
+      "images": [],
+      "tags": [],
+      "first_seen": "2026-12-03T19:27:09Z",
+      "last_scraped": "2026-12-03T19:27:09Z"
     },
     {
       "id": "li-article-magnifica-humanitas-enterprise-ai-decision-maker-john-head-vqodc",

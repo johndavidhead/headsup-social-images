@@ -38,7 +38,7 @@ Images live in the repo because LinkedIn's CDN image URLs are signed and expire.
 | Field | Contents |
 |---|---|
 | `id` | Stable unique key. Newsletter editions: `li-article-<LinkedIn pulse slug>`. Posts: `li-post-<activity id>` |
-| `type` | `newsletter_edition`, `post`, or `article` (a standalone LinkedIn article that was not published in the newsletter) |
+| `type` | `newsletter_edition`, `post`, `article` (a standalone LinkedIn article that was not published in the newsletter), or `podcast` (an episode John appeared on) |
 | `platform` | `linkedin` |
 | `title` | Edition headline, or for a post its first line |
 | `url` | Public LinkedIn URL |
@@ -55,13 +55,24 @@ Images live in the repo because LinkedIn's CDN image URLs are signed and expire.
 | Page | Shows |
 |---|---|
 | `/newsletter` | `newsletter_edition` records with `edition_kind` `issue` |
-| `/thoughts` | `newsletter_edition` records with `edition_kind` `article`, every `article` record, and any record with `on_thoughts: true` |
+| `/thoughts` | `newsletter_edition` records with `edition_kind` `article`, every `article` record, and any record with `on_thoughts: true`; `podcast` records in their own Podcasts section |
 
 The site re-reads this file at most once an hour. A weekly scheduled task adds new issues and articles; posts are added to Thoughts only when John asks (`tools/content_db.py feature <url>`).
 
 | Field | Contents |
 |---|---|
 | `on_thoughts` | Optional. `true` puts a post (or any record) on johndavidhead.com/thoughts |
+
+## Podcast fields
+
+| Field | Contents |
+|---|---|
+| `url` | The episode page on the show's site |
+| `show`, `hosts` | Show name and host names |
+| `youtube_url`, `linkedin_post_url` | Optional. Video version, and John's LinkedIn post sharing it |
+| `duration_min` | Optional. Length in minutes |
+
+Add with `python3 tools/content_db.py add-podcast ...`. The id is `podcast-<title slug>`.
 
 ## Newsletter edition fields
 

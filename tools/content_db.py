@@ -18,6 +18,9 @@ usage:
   python3 tools/content_db.py add-li-article <url> <title> <YYYY-MM-DD> <excerpt> [cover_image]
       Upsert one standalone LinkedIn article (type "article": a linkedin.com/pulse/ article that was
       NOT published in the Head's Up newsletter). johndavidhead.com/thoughts lists these.
+  python3 tools/content_db.py add-podcast <episode_url> <title> <YYYY-MM-DD> <show> <hosts> <excerpt> [youtube_url] [linkedin_post_url] [minutes]
+      Upsert one podcast episode John appeared on (type "podcast"). johndavidhead.com/thoughts lists
+      these in its Podcasts section.
   python3 tools/content_db.py feature <linkedin url> [on|off]
       Mark a stored record to show (or stop showing) on johndavidhead.com/thoughts. Use for posts
       John asks to feature; articles and newsletter special editions show there automatically.
@@ -40,7 +43,7 @@ NEWSLETTER = {
     "name": "Head's Up - Enterprise AI",
     "url": "https://www.linkedin.com/newsletters/head-s-up-enterprise-ai-7463333308307869696/",
 }
-TYPES = {"newsletter_edition", "post", "article"}
+TYPES = {"newsletter_edition", "post", "article", "podcast"}
 WEB_W = 1100  # width of the web-size image the link page uses
 
 
@@ -311,6 +314,24 @@ def add_li_article(url, title, pub, excerpt, cover=None):
     save(db)
 
 
+def add_podcast(url, title, pub, show, hosts, excerpt, youtube_url="", post_url="", minutes=""):
+    datetime.date.fromisoformat(pub)
+    db = load()
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
+    iid = f"podcast-{slug}"
+    stamp = now_iso()
+    old = next((i for i in db["items"] if i["id"] == iid), {})
+    item = {
+        "id": iid, "type": "podcast", "platform": "podcast", "title": title, "url": url,
+        "published_date": pub, "show": show, "hosts": [h.strip() for h in hosts.split(",") if h.strip()],
+        "excerpt": excerpt[:240], "youtube_url": youtube_url or None, "linkedin_post_url": post_url or None,
+        "duration_min": int(minutes) if minutes else None, "images": old.get("images", []),
+        "tags": old.get("tags", []), "first_seen": old.get("first_seen", stamp), "last_scraped": stamp,
+    }
+    print(upsert(db, item), pub, title)
+    save(db)
+
+
 def feature(url, state="on"):
     db = load()
     rec = find(url)
@@ -367,6 +388,8 @@ if __name__ == "__main__":
         print(json.dumps(rec, ensure_ascii=False, indent=2))
     elif cmd == "add-li-article":
         add_li_article(*sys.argv[2:7])
+    elif cmd == "add-podcast":
+        add_podcast(*sys.argv[2:11])
     elif cmd == "feature":
         feature(*sys.argv[2:4])
     elif cmd == "add-article":
