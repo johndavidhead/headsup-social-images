@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-08T21:41:04Z",
+  "updated": "2026-12-08T21:41:29Z",
   "owner": {
     "name": "John Head",
     "profile_url": "https://www.linkedin.com/in/johndhead/"
@@ -29,7 +29,7 @@
       "images": [],
       "links": [],
       "link_preview": null,
-      "source_social_date": "2026-12-09",
+      "source_social_date": null,
       "metrics": null,
       "tags": [
         "quantum",
