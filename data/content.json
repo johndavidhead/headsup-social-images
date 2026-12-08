@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-03T19:27:09Z",
+  "updated": "2026-12-08T21:41:04Z",
   "owner": {
     "name": "John Head",
     "profile_url": "https://www.linkedin.com/in/johndhead/"
@@ -13,6 +13,32 @@
     }
   ],
   "items": [
+    {
+      "id": "li-post-7536165354654322688",
+      "type": "post",
+      "post_kind": "text",
+      "activity_urn": "urn:li:share:7536165354654322688",
+      "platform": "linkedin",
+      "title": "Thoughts from yesterday's qBraid 2026 Quantum Developer Day",
+      "url": "https://www.linkedin.com/posts/johndhead_quantumcomputing-enterpriseai-chicago-share-7536165354654322688-2mtW/",
+      "published_date": "2026-12-08",
+      "published_at": "2026-12-08T20:30:35Z",
+      "excerpt": "Thoughts from yesterdays qBraid 2026 Quantum Developer Day:",
+      "word_count": 280,
+      "body_path": "data/bodies/li-post-7536165354654322688.md",
+      "images": [],
+      "links": [],
+      "link_preview": null,
+      "source_social_date": "2026-12-09",
+      "metrics": null,
+      "tags": [
+        "quantum",
+        "chicago"
+      ],
+      "source": "john_text",
+      "first_seen": "2026-12-08T21:41:04Z",
+      "last_scraped": "2026-12-08T21:41:04Z"
+    },
     {
       "id": "li-post-7515789361272025091",
       "type": "post",
