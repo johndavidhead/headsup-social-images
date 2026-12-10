@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-08T21:41:29Z",
+  "updated": "2026-12-10T20:55:11Z",
   "owner": {
     "name": "John Head",
     "profile_url": "https://www.linkedin.com/in/johndhead/"
@@ -13,6 +13,34 @@
     }
   ],
   "items": [
+    {
+      "id": "li-post-7536896010116157440",
+      "type": "post",
+      "post_kind": "text",
+      "activity_urn": "urn:li:share:7536896010116157440",
+      "platform": "linkedin",
+      "title": "Google.org's $3M QBIT program and Chicago's quantum workforce",
+      "url": "https://www.linkedin.com/posts/johndhead_quantumcomputing-quantumready-iqmp-share-7536896010116157440-J-d9/",
+      "published_date": "2026-12-10",
+      "published_at": "2026-12-10T20:52:00Z",
+      "excerpt": "Google is putting $3 million over two years into Quantum Built in Illinois Talent (QBIT), the statewide training program Gov. JB Pritzker announced today with the Illinois Economic Development Association and the Chicago Quantum Exchange.",
+      "word_count": 289,
+      "body_path": "data/bodies/li-post-7536896010116157440.md",
+      "images": [],
+      "links": [
+        "https://gov-pritzker-newsroom.prezly.com/gov-pritzker-announces-workforce-initiative-with-google-to-expand-quantum-and-technology-career-opportunities"
+      ],
+      "link_preview": null,
+      "source_social_date": null,
+      "metrics": null,
+      "tags": [
+        "quantum",
+        "chicago"
+      ],
+      "source": "john_text",
+      "first_seen": "2026-12-10T20:55:11Z",
+      "last_scraped": "2026-12-10T20:55:11Z"
+    },
     {
       "id": "li-post-7536165354654322688",
       "type": "post",
