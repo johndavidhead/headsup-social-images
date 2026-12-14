@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-10T20:55:11Z",
+  "updated": "2026-12-14T12:41:00Z",
   "owner": {
     "name": "John Head",
     "profile_url": "https://www.linkedin.com/in/johndhead/"
@@ -66,6 +66,24 @@
       "source": "john_text",
       "first_seen": "2026-12-08T21:41:04Z",
       "last_scraped": "2026-12-08T21:41:04Z"
+    },
+    {
+      "id": "li-article-quantum-developer-day-2026-real-tests-hardware-chicago-john-head-lvnie",
+      "type": "newsletter_edition",
+      "edition_kind": "article",
+      "issue_no": null,
+      "newsletter_id": "7463333308307869696",
+      "platform": "linkedin",
+      "title": "Quantum Developer Day 2026: Real Tests on Real Hardware, with Chicago at the Center",
+      "url": "https://www.linkedin.com/pulse/quantum-developer-day-2026-real-tests-hardware-chicago-john-head-lvnie/",
+      "published_date": "2026-12-07",
+      "excerpt": "qBraid held Quantum Developer Day 2026 on Monday, December 7, 2026 at Microsoft 's office in Chicago, built around the theme of quantum in production.",
+      "word_count": 1117,
+      "body_path": "data/bodies/li-article-quantum-developer-day-2026-real-tests-hardware-chicago-john-head-lvnie.md",
+      "images": [],
+      "tags": [],
+      "first_seen": "2026-12-14T12:41:00Z",
+      "last_scraped": "2026-12-14T12:41:00Z"
     },
     {
       "id": "li-post-7515789361272025091",
